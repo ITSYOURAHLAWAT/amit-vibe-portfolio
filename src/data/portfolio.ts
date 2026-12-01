@@ -73,8 +73,7 @@ export const SITE_CONFIG = {
   // TODO: Replace with your production domain before deploying to Vercel
   siteUrl: "https://amitahlawat.dev",
   email: "ahlawatamit969@gmail.com",
-  // TODO: Place your portrait at public/images/amit-portrait.jpg and set portraitUrl to "/images/amit-portrait.jpg"
-  portraitUrl: null as string | null,
+  portraitUrl: "/images/amit-portrait.jpg" as string | null,
   resumeUrl: "/resume.pdf",
   githubUrl: "https://github.com/ITSYOURAHLAWAT",
   linkedinUrl: "https://www.linkedin.com/in/amit-ahlawat-429144279",
