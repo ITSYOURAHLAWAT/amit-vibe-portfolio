@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, ImageIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { CASE_STUDIES, SITE_CONFIG } from "@/data/portfolio";
@@ -27,12 +27,35 @@ export async function generateMetadata({
     return { title: "Case Study Not Found" };
   }
 
+  const pageUrl = `${SITE_CONFIG.siteUrl}/work/${study.slug}`;
+  const ogImageUrl = `${SITE_CONFIG.siteUrl}/opengraph-image`;
+  const pageTitle = `${study.title} — Case Study | ${SITE_CONFIG.name}`;
+
   return {
     title: `${study.title} — Case Study`,
     description: study.summary,
+    alternates: {
+      canonical: pageUrl,
+    },
     openGraph: {
-      title: `${study.title} | ${SITE_CONFIG.name}`,
+      title: pageTitle,
       description: study.summary,
+      url: pageUrl,
+      type: "article",
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: pageTitle,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: pageTitle,
+      description: study.summary,
+      images: [ogImageUrl],
     },
   };
 }
@@ -114,9 +137,9 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
         </div>
       </header>
 
-      {/* Screenshot / GIF Frame */}
-      <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
-        {study.screenshotPath ? (
+      {/* Screenshot / GIF Frame (rendered only when asset exists) */}
+      {study.screenshotPath && (
+        <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
           <div className="relative aspect-[16/9] w-full">
             <Image
               src={study.screenshotPath}
@@ -127,20 +150,8 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
               className="object-cover"
             />
           </div>
-        ) : (
-          <div className="flex aspect-[16/9] w-full flex-col items-center justify-center px-6 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)]">
-              <ImageIcon className="h-5 w-5" />
-            </div>
-            <p className="mt-3 font-mono text-xs font-medium text-[var(--text-primary)]">
-              {study.title} Screenshot / Demo GIF
-            </p>
-            <p className="mt-1 font-mono text-[11px] text-[var(--text-secondary)]">
-              TODO: Add asset under public/images/work/{study.slug}.png
-            </p>
-          </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Case Study Sections */}
       <div className="mt-12 space-y-12">
@@ -275,13 +286,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
     <div className="flex min-h-screen flex-col bg-[var(--bg-page)] text-[var(--text-primary)]">
       <Header hasResume={hasResume} />
       <main className="flex-1 py-12 sm:py-16">
-        <Suspense
-          fallback={
-            <div className="mx-auto max-w-4xl px-4 py-12 font-mono text-xs text-[var(--text-secondary)] sm:px-6 lg:px-8">
-              Loading case study...
-            </div>
-          }
-        >
+        <Suspense fallback={null}>
           <CaseStudyContent params={params} />
         </Suspense>
       </main>

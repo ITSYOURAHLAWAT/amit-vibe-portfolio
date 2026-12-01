@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, FileText, User } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileText } from "lucide-react";
 import { PROOF_STATS, SITE_CONFIG } from "@/data/portfolio";
 
 interface HeroProps {
@@ -18,7 +18,7 @@ export function Hero({ hasResume = false }: HeroProps) {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-12 md:gap-8">
           {/* Left Column: Identity, Value Prop, CTAs */}
-          <div className="md:col-span-8">
+          <div className={SITE_CONFIG.portraitUrl ? "md:col-span-8" : "md:col-span-12"}>
             {/* Availability Badge */}
             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)]">
               <span className="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400" />
@@ -74,10 +74,10 @@ export function Hero({ hasResume = false }: HeroProps) {
             </div>
           </div>
 
-          {/* Right Column: Portrait Photo Slot */}
-          <div className="md:col-span-4">
-            <div className="mx-auto max-w-[260px] overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2 shadow-sm md:ml-auto md:mr-0">
-              {SITE_CONFIG.portraitUrl ? (
+          {/* Right Column: Portrait Photo (rendered only when asset exists) */}
+          {SITE_CONFIG.portraitUrl && (
+            <div className="md:col-span-4">
+              <div className="mx-auto max-w-[260px] overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2 shadow-sm md:ml-auto md:mr-0">
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[var(--bg-subtle)]">
                   <Image
                     src={SITE_CONFIG.portraitUrl}
@@ -88,21 +88,9 @@ export function Hero({ hasResume = false }: HeroProps) {
                     className="object-cover"
                   />
                 </div>
-              ) : (
-                <div className="flex aspect-[4/5] w-full flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 text-center">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)]">
-                    <User className="h-5 w-5" />
-                  </div>
-                  <p className="mt-3 font-mono text-[11px] font-medium text-[var(--text-primary)]">
-                    TODO: Portrait Photo
-                  </p>
-                  <p className="mt-1 font-mono text-[10px] leading-relaxed text-[var(--text-secondary)]">
-                    Add public/images/amit-portrait.jpg
-                  </p>
-                </div>
-              )}
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* 3 Evidence-Linked Proof Stats */}
@@ -134,16 +122,18 @@ export function Hero({ hasResume = false }: HeroProps) {
                   </p>
                 </div>
 
-                <div className="mt-4 border-t border-[var(--border-subtle)] pt-3">
-                  <Link
-                    href={stat.evidenceHref}
-                    {...linkProps}
-                    className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#2563EB] hover:underline dark:text-[#3B82F6]"
-                  >
-                    <span>{stat.evidenceLabel}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
+                {stat.evidenceHref && stat.evidenceLabel && (
+                  <div className="mt-4 border-t border-[var(--border-subtle)] pt-3">
+                    <Link
+                      href={stat.evidenceHref}
+                      {...linkProps}
+                      className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#2563EB] hover:underline dark:text-[#3B82F6]"
+                    >
+                      <span>{stat.evidenceLabel}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                )}
               </div>
             );
           })}

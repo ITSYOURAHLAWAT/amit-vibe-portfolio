@@ -4,8 +4,8 @@ export interface ProofStat {
   secondaryMetric?: string;
   label: string;
   measurementNote: string;
-  evidenceLabel: string;
-  evidenceHref: string;
+  evidenceLabel?: string;
+  evidenceHref?: string;
   isExternal?: boolean;
 }
 
@@ -18,7 +18,7 @@ export interface CaseStudy {
   measurementNote: string;
   summary: string;
   stack: string[];
-  screenshotPath: string | null; // TODO: Add real screenshot/GIF under public/images/work/
+  screenshotPath: string | null;
   screenshotAlt: string;
   repoUrl: string;
   liveUrl?: string;
@@ -70,13 +70,12 @@ export const SITE_CONFIG = {
   availability: "Open to AI Engineer & GenAI Roles (2026–27)",
   valueProposition:
     "I build grounded RAG pipelines, stateful multi-agent systems, and evaluation harnesses that turn unreliable LLM prototypes into measurable production software.",
-  // TODO: Replace with your production domain before deploying to Vercel
-  siteUrl: "https://amitahlawat.dev",
+  siteUrl: "https://amit-vibe-portfolio.vercel.app",
   email: "ahlawatamit969@gmail.com",
   portraitUrl: "/images/amit-portrait.jpg" as string | null,
   resumeUrl: "/resume.pdf",
   githubUrl: "https://github.com/ITSYOURAHLAWAT",
-  linkedinUrl: "https://www.linkedin.com/in/amit-ahlawat-429144279",
+  linkedinUrl: "https://www.linkedin.com/in/amit-ahlawat",
 };
 
 export const NAV_LINKS = [
@@ -101,12 +100,7 @@ export const PROOF_STATS: ProofStat[] = [
     id: "genai-exchange",
     metric: "Rank #7",
     label: "Google GenAI Exchange 2.0",
-    measurementNote:
-      "Official hackathon ranking in Google GenAI Exchange 2.0.",
-    // TODO: Replace with official Google GenAI Exchange 2.0 certificate or leaderboard URL if public
-    evidenceLabel: "View GitHub profile",
-    evidenceHref: "https://github.com/ITSYOURAHLAWAT",
-    isExternal: true,
+    measurementNote: "Official hackathon ranking in Google GenAI Exchange 2.0.",
   },
   {
     id: "shopifyguard-faithfulness",
@@ -130,10 +124,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     measurementNote:
       "Tracked on the competition leaderboard; climbed from #183 to #63 after latency and prompt refinements.",
     summary:
-      "Intelligent respiratory wellness and air-quality companion engineered with Next.js and Gemini 3.8 Flash for low-latency guidance.",
-    // TODO: Confirm exact Gemini model version used in BreatheWise AI ("Gemini 3.8 Flash")
-    stack: ["Next.js", "Gemini 3.8 Flash", "TypeScript", "Tailwind CSS", "Vercel"],
-    // TODO: Add screenshot or GIF at public/images/work/breathewise-ai.png
+      "Intelligent respiratory wellness and air-quality companion engineered with Next.js and Google Gemini for low-latency guidance.",
+    stack: ["Next.js", "Google Gemini", "TypeScript", "Tailwind CSS", "Vercel"],
     screenshotPath: null,
     screenshotAlt: "BreatheWise AI web application interface",
     repoUrl: "https://github.com/ITSYOURAHLAWAT/BreatheWise-AI",
@@ -141,7 +133,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     problem:
       "Users checking air-quality indices often receive raw pollutant numbers without actionable, personalized respiratory guidance delivered fast enough for daily mobile use.",
     approach:
-      "Built a Next.js App Router interface paired with low-latency Gemini 3.8 Flash inference, structuring prompts to translate air-quality inputs into concise, context-aware recommendations.",
+      "Built a Next.js App Router interface paired with low-latency Google Gemini inference, structuring prompts to translate air-quality inputs into concise, context-aware recommendations.",
     architectureSteps: [
       {
         step: "01. Client Input",
@@ -149,7 +141,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       {
         step: "02. Inference Layer",
-        detail: "Gemini 3.8 Flash processes structured health-guidance prompts.",
+        detail: "Google Gemini processes structured health-guidance prompts.",
       },
       {
         step: "03. Edge Delivery",
@@ -176,10 +168,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     summary:
       "Grounded e-commerce policy RAG microservice and Streamlit storefront concierge engineered to reduce hallucinations on return, shipping, and refund policies.",
     stack: ["Python", "RAG", "Streamlit", "LLM Evals", "Guardrails"],
-    // TODO: Add screenshot or GIF at public/images/work/shopifyguard-rag.png
     screenshotPath: null,
     screenshotAlt: "ShopifyGuard-RAG storefront concierge and evaluation view",
-    // TODO: Update with direct ShopifyGuard-RAG repository URL once public
     repoUrl: "https://github.com/ITSYOURAHLAWAT",
     problem:
       "Generic storefront chatbots frequently invent return windows or refund exceptions when policy documents are ambiguous or missing, creating direct support and compliance risk.",
@@ -192,11 +182,13 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       {
         step: "02. Grounded Retrieval",
-        detail: "Retrieves top-k policy spans with strict context-grounding constraints.",
+        detail:
+          "Retrieves top-k policy spans with strict context-grounding constraints.",
       },
       {
         step: "03. Guardrail & Eval Gate",
-        detail: "Verifies context recall and overall eval score across 63 automated tests.",
+        detail:
+          "Verifies context recall and overall eval score across 63 automated tests.",
       },
     ],
     results: [
@@ -225,7 +217,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       "AST Parsing",
       "Pydantic",
     ],
-    // TODO: Add screenshot or GIF at public/images/work/critic-ai.png
     screenshotPath: null,
     screenshotAlt: "CriticAI multi-agent code and content review interface",
     repoUrl: "https://github.com/ITSYOURAHLAWAT/CriticAI",
@@ -240,11 +231,13 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       {
         step: "02. Dual-Agent Consensus",
-        detail: "Generator and critic agents cross-check logic and security flaws.",
+        detail:
+          "Generator and critic agents cross-check logic and security flaws.",
       },
       {
         step: "03. Pydantic Validation",
-        detail: "Enforces structured schemas for actionable refactoring output.",
+        detail:
+          "Enforces structured schemas for actionable refactoring output.",
       },
     ],
     results: [
@@ -267,17 +260,6 @@ export const EXPERIENCE: ExperienceItem[] = [
       "Designed multi-step reasoning prompts and agentic workflows across Claude and GPT-4, improving response accuracy and contextual fidelity by 35%.",
       "Integrated tool-using function calling into FastAPI microservices to query internal databases, parse dynamic schemas, and trigger webhooks.",
       "Conducted prompt benchmarking and latency optimization with automated A/B testing suites to enforce structured JSON outputs.",
-    ],
-  },
-  {
-    id: "outlier-ai",
-    organization: "Outlier.ai",
-    role: "AI Technical Evaluator",
-    period: "2025 – Present",
-    highlights: [
-      "Rank and compare model outputs across coding, reasoning, and instruction-following benchmarks.",
-      "Author structured RLHF preference annotations and technical rationales to guide alignment.",
-      "Identify edge-case reasoning failures and factual inconsistencies against evaluation rubrics.",
     ],
   },
   {
@@ -320,13 +302,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
     skills: [
       "Grounded RAG Pipelines",
       "LangChain",
-      "ChromaDB / Pinecone",
-      "Gemini API",
+      "Chroma / Pinecone",
+      "Google Gemini",
       "Claude / GPT-4",
       "Function Calling",
-      // TODO: Link supporting repos for LangGraph and MCP if applicable
-      "LangGraph",
-      "MCP",
     ],
     relatedWork: [
       { title: "ShopifyGuard-RAG", slug: "shopifyguard-rag" },
@@ -338,12 +317,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: "evals-safety",
     category: "LLM Evaluation & Alignment",
     skills: [
-      "RLHF",
-      "Red Teaming",
       "Evaluation Guardrails",
       "Context Recall Evals",
       "A/B Prompt Benchmarking",
       "Pydantic Schemas",
+      "Multi-Step Reasoning",
+      "AST Parsing",
     ],
     relatedWork: [
       { title: "ShopifyGuard-RAG", slug: "shopifyguard-rag" },
@@ -382,12 +361,12 @@ export const TERMINAL_FACTS: TerminalFactEntry[] = [
     description: "3 selected case studies with verified metrics",
     response: CASE_STUDIES.map(
       (study) =>
-        `• ${study.title} (${study.role}) — ${study.measurableResult} [/${study.slug}]`
+        `• ${study.title} (${study.role}) — ${study.measurableResult} [/work/${study.slug}]`
     ).join("\n"),
   },
   {
     command: "experience",
-    description: "AI evaluation & prompt engineering roles + education",
+    description: "Professional experience & education",
     response: [
       ...EXPERIENCE.map(
         (item) => `• ${item.organization} — ${item.role} (${item.period})`

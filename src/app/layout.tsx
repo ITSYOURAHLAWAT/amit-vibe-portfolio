@@ -20,6 +20,8 @@ const newsreader = Newsreader({
   style: ["normal", "italic"],
 });
 
+const ogImageUrl = `${SITE_CONFIG.siteUrl}/opengraph-image`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
@@ -34,11 +36,20 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: ogImageUrl,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_CONFIG.name} — ${SITE_CONFIG.role}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.role}`,
     description: SITE_CONFIG.valueProposition,
+    images: [ogImageUrl],
   },
   alternates: {
     canonical: SITE_CONFIG.siteUrl,

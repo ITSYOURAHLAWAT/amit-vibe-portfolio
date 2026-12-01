@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, ImageIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { CASE_STUDIES } from "@/data/portfolio";
 
 export function SelectedWork() {
@@ -40,12 +40,12 @@ export function SelectedWork() {
               transition={{ duration: 0.3, delay: index * 0.06 }}
               className="flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] transition-colors hover:border-[#2563EB]/50 dark:hover:border-[#3B82F6]/50"
             >
-              {/* Screenshot / GIF Slot */}
-              <Link
-                href={`/work/${study.slug}`}
-                className="block border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)]"
-              >
-                {study.screenshotPath ? (
+              {/* Screenshot / GIF Slot (rendered only when asset exists) */}
+              {study.screenshotPath && (
+                <Link
+                  href={`/work/${study.slug}`}
+                  className="block border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)]"
+                >
                   <div className="relative aspect-[16/10] w-full overflow-hidden">
                     <Image
                       src={study.screenshotPath}
@@ -55,20 +55,8 @@ export function SelectedWork() {
                       className="object-cover transition-transform duration-300 hover:scale-[1.02]"
                     />
                   </div>
-                ) : (
-                  <div className="flex aspect-[16/10] w-full flex-col items-center justify-center px-4 text-center">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)]">
-                      <ImageIcon className="h-4 w-4" />
-                    </div>
-                    <p className="mt-2.5 font-mono text-[11px] font-medium text-[var(--text-primary)]">
-                      {study.title} Preview
-                    </p>
-                    <p className="mt-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
-                      TODO: Add screenshot/GIF
-                    </p>
-                  </div>
-                )}
-              </Link>
+                </Link>
+              )}
 
               {/* Card Body */}
               <div className="flex flex-1 flex-col justify-between p-5">
