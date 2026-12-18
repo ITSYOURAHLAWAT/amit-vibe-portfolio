@@ -17,12 +17,13 @@ interface LogEntry {
 }
 
 const BOOT_TEXT =
-  "[SYSTEM] Digital Twin ready. Select a command chip or type 'help' and press Enter.";
+  "[SYSTEM] Digital Twin CLI ready (deterministic local lookup). Select a command chip or type 'help' and press Enter.";
 
 const PRESET_COMMANDS = [
   "help",
   "whoami",
   "projects",
+  "workflow",
   "experience",
   "skills",
   "contact",
@@ -34,7 +35,7 @@ function resolveFactCommand(rawInput: string): string {
 
   if (cmd === "help") {
     return [
-      "Available commands (sourced from portfolio.ts):",
+      "Available commands (sourced strictly from verified portfolio data):",
       ...TERMINAL_FACTS.map(
         (fact) => `  ${fact.command.padEnd(11, " ")} — ${fact.description}`
       ),
@@ -135,23 +136,23 @@ export function DigitalTwinTerminal() {
         {/* Section Header */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#2563EB] dark:text-[#3B82F6]">
-              04 // Digital Twin
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent)]">
+              05 // Digital Twin
             </p>
             <h2 className="font-display mt-2 text-balance text-3xl font-medium tracking-tight text-[var(--text-primary)] sm:text-4xl">
               Interactive Digital Twin CLI
             </h2>
           </div>
-          <p className="max-w-sm text-sm text-[var(--text-secondary)]">
-            Grounded strictly in verified portfolio data. Keyboard-accessible
-            (Tab, Up/Down history, Enter, Escape).
+          <p id="terminal-hint" className="max-w-sm text-sm text-[var(--text-secondary)]">
+            Deterministic CLI backed strictly by verified portfolio records.
+            Keyboard-accessible (Tab, Up/Down history, Enter, Escape).
           </p>
         </div>
 
         {/* Contained Terminal Card */}
-        <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#0C0E12] text-zinc-100 shadow-sm">
+        <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#0A0D14] text-zinc-100 shadow-sm">
           {/* Title Bar */}
-          <div className="flex items-center justify-between border-b border-zinc-800 bg-[#13161C] px-4 py-2.5">
+          <div className="flex items-center justify-between border-b border-zinc-800/90 bg-[#10141F] px-4 py-2.5">
             <div className="flex items-center gap-2" aria-hidden="true">
               <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
               <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
@@ -161,7 +162,9 @@ export function DigitalTwinTerminal() {
               <TerminalSquare className="h-3.5 w-3.5 text-emerald-400" />
               <span>amit@portfolio:~</span>
             </div>
-            <div className="w-10" aria-hidden="true" />
+            <span className="hidden font-mono text-[10px] uppercase tracking-wider text-zinc-400 sm:inline">
+              Local Facts
+            </span>
           </div>
 
           {/* Output Log */}
@@ -170,7 +173,7 @@ export function DigitalTwinTerminal() {
             role="log"
             aria-live="polite"
             aria-label="Digital Twin terminal output"
-            className="h-[260px] space-y-3 overflow-y-auto p-4 font-mono text-xs leading-relaxed sm:h-[290px] sm:p-5 sm:text-[13px]"
+            className="h-[260px] space-y-3 overflow-y-auto p-4 font-mono text-xs leading-relaxed sm:h-[300px] sm:p-5 sm:text-[13px]"
           >
             {entries.map((entry) => {
               if (entry.kind === "system") {
@@ -203,7 +206,7 @@ export function DigitalTwinTerminal() {
           </div>
 
           {/* Tappable Preset Chips */}
-          <div className="border-t border-zinc-800 bg-[#11141A] px-4 py-3 sm:px-5">
+          <div className="border-t border-zinc-800/90 bg-[#0E121B] px-4 py-3 sm:px-5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="mr-1 font-mono text-[11px] uppercase tracking-wider text-zinc-300">
                 Commands:
@@ -224,7 +227,7 @@ export function DigitalTwinTerminal() {
           {/* CLI Input */}
           <form
             onSubmit={handleSubmit}
-            className="flex items-center gap-2 border-t border-zinc-800 bg-[#090B0E] px-4 py-3 font-mono text-xs sm:px-5 sm:text-sm"
+            className="flex items-center gap-2 border-t border-zinc-800/90 bg-[#07090E] px-4 py-3 font-mono text-xs sm:px-5 sm:text-sm"
           >
             <label htmlFor="digital-twin-cli" className="shrink-0 text-emerald-400">
               amit:~$
@@ -236,7 +239,8 @@ export function DigitalTwinTerminal() {
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="Type a command (e.g. help, whoami, projects)..."
+              aria-describedby="terminal-hint"
+              placeholder="Type a command (e.g. help, whoami, projects, workflow)..."
               autoComplete="off"
               spellCheck={false}
               className="min-w-0 flex-1 bg-transparent text-zinc-100 placeholder:text-zinc-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"

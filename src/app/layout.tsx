@@ -73,14 +73,14 @@ const personJsonLd = {
   },
   sameAs: [SITE_CONFIG.githubUrl, SITE_CONFIG.linkedinUrl],
   knowsAbout: [
-    "Generative AI",
+    "AI-Assisted Software Engineering",
     "Retrieval-Augmented Generation (RAG)",
     "Multi-Agent Systems",
-    "RLHF",
     "LLM Evaluation",
-    "Red Teaming",
     "Next.js",
+    "TypeScript",
     "Python",
+    "FastAPI",
   ],
 };
 
@@ -88,13 +88,14 @@ const themeInitScript = `
 (function() {
   try {
     var stored = localStorage.getItem('portfolio-theme');
-    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (stored === 'dark' || (!stored && prefersDark)) {
-      document.documentElement.classList.add('dark');
-    } else {
+    if (stored === 'light') {
       document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
     }
-  } catch (e) {}
+  } catch (e) {
+    document.documentElement.classList.add('dark');
+  }
 })();
 `;
 
@@ -107,7 +108,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} dark h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

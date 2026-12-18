@@ -78,7 +78,7 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
       {/* Back Link */}
       <Link
         href="/#work"
-        className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#2563EB] hover:underline dark:text-[#3B82F6]"
+        className="inline-flex items-center gap-1.5 rounded font-mono text-xs font-medium text-[var(--accent)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         <span>Back to Selected Work</span>
@@ -86,7 +86,7 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
 
       {/* Header Block */}
       <header className="mt-6 border-b border-[var(--border-subtle)] pb-8">
-        <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-slate-700 dark:text-slate-300">
+        <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--text-secondary)]">
           <span>{study.role}</span>
           <span>•</span>
           <span>{study.period}</span>
@@ -107,7 +107,7 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
               href={study.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#1D4ED8] dark:bg-[#3B82F6] dark:hover:bg-[#2563EB]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6] dark:bg-[#3B82F6] dark:hover:bg-[#2563EB]"
             >
               <span>Live Demo</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -118,9 +118,9 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
             href={study.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] dark:hover:border-[#3B82F6] dark:hover:text-[#3B82F6]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
-            <span>GitHub Repository</span>
+            <span>{study.repoLabel ?? "GitHub Repository"}</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </div>
@@ -129,7 +129,7 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
           {study.stack.map((tech) => (
             <span
               key={tech}
-              className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-300"
+              className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]"
             >
               {tech}
             </span>
@@ -165,6 +165,18 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
           </p>
         </section>
 
+        {/* My Verified Contribution */}
+        <section>
+          <h2 className="font-display text-2xl font-medium text-[var(--text-primary)]">
+            My Verified Contribution
+          </h2>
+          <div className="mt-3 rounded-xl border border-[#3B82F6]/25 bg-[var(--bg-card)] p-5">
+            <p className="text-base leading-relaxed text-[var(--text-primary)]">
+              {study.contribution}
+            </p>
+          </div>
+        </section>
+
         {/* Approach */}
         <section>
           <h2 className="font-display text-2xl font-medium text-[var(--text-primary)]">
@@ -187,7 +199,7 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
                 className="relative flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4"
               >
                 <div>
-                  <div className="font-mono text-xs font-semibold text-[#2563EB] dark:text-[#3B82F6]">
+                  <div className="font-mono text-xs font-semibold text-[var(--accent)]">
                     {node.step}
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -223,7 +235,7 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
             <ul className="mt-4 space-y-2 border-t border-[var(--border-subtle)] pt-4 text-sm text-[var(--text-secondary)]">
               {study.results.map((result) => (
                 <li key={result} className="flex items-start gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB] dark:bg-[#3B82F6]" />
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
                   <span>{result}</span>
                 </li>
               ))}
@@ -254,7 +266,7 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
       >
         <Link
           href={`/work/${prevStudy.slug}`}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#2563EB] hover:underline dark:text-[#3B82F6]"
+          className="inline-flex items-center gap-1.5 rounded text-sm font-medium text-[var(--accent)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Previous: {prevStudy.title}</span>
@@ -262,14 +274,14 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
 
         <Link
           href="/#work"
-          className="text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+          className="rounded text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
         >
           All Selected Work
         </Link>
 
         <Link
           href={`/work/${nextStudy.slug}`}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#2563EB] hover:underline dark:text-[#3B82F6]"
+          className="inline-flex items-center gap-1.5 rounded text-sm font-medium text-[var(--accent)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
         >
           <span>Next: {nextStudy.title}</span>
           <ArrowRight className="h-4 w-4" />
@@ -285,7 +297,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg-page)] text-[var(--text-primary)]">
       <Header hasResume={hasResume} />
-      <main className="flex-1 py-12 sm:py-16">
+      <main id="main-content" className="flex-1 py-12 sm:py-16">
         <Suspense fallback={null}>
           <CaseStudyContent params={params} />
         </Suspense>
