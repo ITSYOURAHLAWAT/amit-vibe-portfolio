@@ -30,18 +30,17 @@ const listeners = new Set<() => void>();
 
 function subscribe(callback: () => void) {
   listeners.add(callback);
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-  const onMediaChange = () => {
-    const stored = window.localStorage.getItem("portfolio-theme");
-    if (!stored) {
-      document.documentElement.classList.toggle("dark", media.matches);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === "portfolio-theme") {
+      const nextDark = e.newValue !== "light";
+      document.documentElement.classList.toggle("dark", nextDark);
       callback();
     }
   };
-  media.addEventListener("change", onMediaChange);
+  window.addEventListener("storage", onStorage);
   return () => {
     listeners.delete(callback);
-    media.removeEventListener("change", onMediaChange);
+    window.removeEventListener("storage", onStorage);
   };
 }
 
@@ -50,7 +49,7 @@ function getSnapshot(): Theme {
 }
 
 function getServerSnapshot(): Theme {
-  return "light";
+  return "dark";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

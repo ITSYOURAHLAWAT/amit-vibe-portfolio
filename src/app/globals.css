@@ -16,16 +16,18 @@
   --text-secondary: #4b5563;
   --border-subtle: #e5e7eb;
   --accent: #2563eb;
+  --accent-violet: #6d28d9;
 }
 
 .dark {
-  --bg-page: #0c0e12;
-  --bg-card: #13161c;
-  --bg-subtle: #191d25;
+  --bg-page: #080a0f;
+  --bg-card: #0f131b;
+  --bg-subtle: #151a25;
   --text-primary: #f3f4f6;
-  --text-secondary: #9ca3af;
-  --border-subtle: #242933;
+  --text-secondary: #a1aab8;
+  --border-subtle: #1e2534;
   --accent: #3b82f6;
+  --accent-violet: #8b5cf6;
 }
 
 html {
@@ -44,6 +46,12 @@ body {
   font-family: var(--font-newsreader), Georgia, Cambria, serif;
 }
 
+.hero-ambient {
+  background-image:
+    radial-gradient(60% 50% at 18% 0%, rgba(59, 130, 246, 0.12), transparent 70%),
+    radial-gradient(50% 45% at 88% 12%, rgba(139, 92, 246, 0.09), transparent 70%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -58,6 +66,6 @@ body {
 }
 
 ::selection {
-  background-color: rgba(37, 99, 235, 0.18);
+  background-color: rgba(59, 130, 246, 0.24);
   color: inherit;
 }

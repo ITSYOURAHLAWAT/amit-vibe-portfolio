@@ -10,17 +10,19 @@ export interface ProofStat {
 }
 
 export interface CaseStudy {
-  slug: "breathewise-ai" | "shopifyguard-rag" | "critic-ai";
+  slug: "breathewise-ai" | "critic-ai" | "shopifyguard-rag";
   title: string;
   role: string;
   period: string;
   measurableResult: string;
   measurementNote: string;
   summary: string;
+  contribution: string;
   stack: string[];
   screenshotPath: string | null;
   screenshotAlt: string;
   repoUrl: string;
+  repoLabel?: string;
   liveUrl?: string;
   problem: string;
   approach: string;
@@ -30,6 +32,14 @@ export interface CaseStudy {
   }[];
   results: string[];
   learnings: string[];
+}
+
+export interface WorkflowStage {
+  id: string;
+  step: string;
+  title: string;
+  description: string;
+  evidence: string;
 }
 
 export interface ExperienceItem {
@@ -50,6 +60,7 @@ export interface EducationItem {
 export interface SkillGroup {
   id: string;
   category: string;
+  summary: string;
   skills: string[];
   relatedWork: {
     title: string;
@@ -65,11 +76,12 @@ export interface TerminalFactEntry {
 
 export const SITE_CONFIG = {
   name: "Amit Ahlawat",
-  role: "AI Engineer & Evaluation Specialist",
+  role: "AI-First Developer & Full-Stack Builder",
+  headline: "AI-First Developer. Building products from idea to production.",
   location: "Delhi-NCR / Gurugram, India",
-  availability: "Open to AI Engineer & GenAI Roles (2026–27)",
+  availability: "Open to AI-First Developer & Full-Stack AI Roles",
   valueProposition:
-    "I build grounded RAG pipelines, stateful multi-agent systems, and evaluation harnesses that turn unreliable LLM prototypes into measurable production software.",
+    "I combine AI-assisted development, full-stack engineering and evaluation-driven workflows to turn ideas into reliable, deployable applications.",
   siteUrl: "https://amit-vibe-portfolio.vercel.app",
   email: "ahlawatamit969@gmail.com",
   portraitUrl: "/images/amit-portrait.jpg" as string | null,
@@ -80,8 +92,9 @@ export const SITE_CONFIG = {
 
 export const NAV_LINKS = [
   { label: "Work", href: "/#work" },
-  { label: "Experience", href: "/#experience" },
+  { label: "Workflow", href: "/#workflow" },
   { label: "Skills", href: "/#skills" },
+  { label: "Experience", href: "/#experience" },
   { label: "Terminal", href: "/#terminal" },
   { label: "Contact", href: "/#contact" },
 ];
@@ -97,12 +110,6 @@ export const PROOF_STATS: ProofStat[] = [
     evidenceHref: "/work/breathewise-ai",
   },
   {
-    id: "genai-exchange",
-    metric: "Rank #7",
-    label: "Google GenAI Exchange 2.0",
-    measurementNote: "Official hackathon ranking in Google GenAI Exchange 2.0.",
-  },
-  {
     id: "shopifyguard-faithfulness",
     metric: "100% context recall · 63/63 tests passing",
     secondaryMetric: "Overall eval score: 88.0%",
@@ -112,6 +119,12 @@ export const PROOF_STATS: ProofStat[] = [
     evidenceLabel: "Read RAG case study",
     evidenceHref: "/work/shopifyguard-rag",
   },
+  {
+    id: "genai-exchange",
+    metric: "Rank #7",
+    label: "Google GenAI Exchange 2.0",
+    measurementNote: "Official hackathon ranking in Google GenAI Exchange 2.0.",
+  },
 ];
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -119,16 +132,19 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "breathewise-ai",
     title: "BreatheWise AI",
     role: "Sole AI & Full-Stack Engineer",
-    period: "Competition Build",
+    period: "Competition Build · Live",
     measurableResult: "Rank #63 / 54,662 global participants",
     measurementNote:
       "Tracked on the competition leaderboard; climbed from #183 to #63 after latency and prompt refinements.",
     summary:
-      "Intelligent respiratory wellness and air-quality companion engineered with Next.js and Google Gemini for low-latency guidance.",
-    stack: ["Next.js", "Google Gemini", "TypeScript", "Tailwind CSS", "Vercel"],
+      "Intelligent respiratory wellness and air-quality companion engineered with Next.js, TypeScript, and Google Gemini for low-latency guidance.",
+    contribution:
+      "Owned end-to-end build: engineered the Next.js App Router frontend in TypeScript, designed structured Google Gemini prompts, and iterated output schemas and latency to climb from #183 to #63.",
+    stack: ["Next.js", "TypeScript", "Google Gemini", "Tailwind CSS", "Vercel"],
     screenshotPath: null,
     screenshotAlt: "BreatheWise AI web application interface",
     repoUrl: "https://github.com/ITSYOURAHLAWAT/BreatheWise-AI",
+    repoLabel: "GitHub Repo",
     liveUrl: "https://breathewise-ai-five.vercel.app",
     problem:
       "Users checking air-quality indices often receive raw pollutant numbers without actionable, personalized respiratory guidance delivered fast enough for daily mobile use.",
@@ -158,6 +174,57 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
+    slug: "critic-ai",
+    title: "CriticAI",
+    role: "Creator & AI Engineer",
+    period: "Multi-Agent Review",
+    measurableResult: "Dual-agent consensus loop + Pydantic schemas",
+    measurementNote:
+      "Analyzes code syntax, logic flaws, and security vulnerabilities using AST parsing and dual-agent (generator vs. critic) consensus.",
+    summary:
+      "Multi-agent code and content review system using AST parsing, dual-agent consensus loops, and strict Pydantic validation.",
+    contribution:
+      "Architected and built the multi-step reasoning agent: implemented Python AST syntax parsing, the generator-vs-critic consensus loop, and strict Pydantic schemas for structured refactoring output.",
+    stack: [
+      "Python",
+      "Claude / GPT-4",
+      "Multi-Agent Architecture",
+      "AST Parsing",
+      "Pydantic",
+    ],
+    screenshotPath: null,
+    screenshotAlt: "CriticAI multi-agent code and content review interface",
+    repoUrl: "https://github.com/ITSYOURAHLAWAT/CriticAI",
+    repoLabel: "GitHub Repo",
+    problem:
+      "Ad-hoc manual review of code and LLM outputs misses subtle syntax issues, logic flaws, security vulnerabilities, and clean-architecture violations.",
+    approach:
+      "Architected an automated multi-step reasoning review agent combining AST parsing with a dual-agent consensus loop (generator vs. critic) validated by strict Pydantic schemas.",
+    architectureSteps: [
+      {
+        step: "01. AST & Context Parsing",
+        detail: "Parses source code syntax and structural context.",
+      },
+      {
+        step: "02. Dual-Agent Consensus",
+        detail:
+          "Generator and critic agents cross-check logic and security flaws.",
+      },
+      {
+        step: "03. Pydantic Validation",
+        detail:
+          "Enforces structured schemas for actionable refactoring output.",
+      },
+    ],
+    results: [
+      "Standardized multi-step code syntax, security, and architecture review.",
+      "Enforced structured review outputs using strict Pydantic schemas.",
+    ],
+    learnings: [
+      "Separating generation from critique in a dual-agent loop catches edge-case logic flaws missed by single-pass reviews.",
+    ],
+  },
+  {
     slug: "shopifyguard-rag",
     title: "ShopifyGuard-RAG",
     role: "AI & Evaluation Engineer",
@@ -167,10 +234,13 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Measured via automated 63-case RAG evaluation suite: 100% context recall, 88.0% overall eval score, 63/63 passing tests.",
     summary:
       "Grounded e-commerce policy RAG microservice and Streamlit storefront concierge engineered to reduce hallucinations on return, shipping, and refund policies.",
+    contribution:
+      "Built the evaluation-first RAG pipeline and Streamlit storefront concierge: implemented policy chunking, context-grounding guardrails, and the 63-case automated evaluation suite.",
     stack: ["Python", "RAG", "Streamlit", "LLM Evals", "Guardrails"],
     screenshotPath: null,
     screenshotAlt: "ShopifyGuard-RAG storefront concierge and evaluation view",
     repoUrl: "https://github.com/ITSYOURAHLAWAT",
+    repoLabel: "GitHub Profile",
     problem:
       "Generic storefront chatbots frequently invent return windows or refund exceptions when policy documents are ambiguous or missing, creating direct support and compliance risk.",
     approach:
@@ -200,55 +270,72 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Explicit abstention rules for out-of-scope policy questions are essential for zero-hallucination guarantees.",
     ],
   },
+];
+
+export const WORKFLOW_STAGES: WorkflowStage[] = [
   {
-    slug: "critic-ai",
-    title: "CriticAI",
-    role: "Creator & AI Engineer",
-    period: "Multi-Agent Review",
-    measurableResult: "Dual-agent consensus loop + Pydantic schemas",
-    measurementNote:
-      "Analyzes code syntax, logic flaws, and security vulnerabilities using AST parsing and dual-agent (generator vs. critic) consensus.",
-    summary:
-      "Multi-agent code and content review system using AST parsing, dual-agent consensus loops, and strict Pydantic validation.",
-    stack: [
-      "Python",
-      "Claude / GPT-4",
-      "Multi-Agent Architecture",
-      "AST Parsing",
-      "Pydantic",
-    ],
-    screenshotPath: null,
-    screenshotAlt: "CriticAI multi-agent code and content review interface",
-    repoUrl: "https://github.com/ITSYOURAHLAWAT/CriticAI",
-    problem:
-      "Ad-hoc manual review of code and LLM outputs misses subtle syntax issues, logic flaws, security vulnerabilities, and clean-architecture violations.",
-    approach:
-      "Architected an automated multi-step reasoning review agent combining AST parsing with a dual-agent consensus loop (generator vs. critic) validated by strict Pydantic schemas.",
-    architectureSteps: [
-      {
-        step: "01. AST & Context Parsing",
-        detail: "Parses source code syntax and structural context.",
-      },
-      {
-        step: "02. Dual-Agent Consensus",
-        detail:
-          "Generator and critic agents cross-check logic and security flaws.",
-      },
-      {
-        step: "03. Pydantic Validation",
-        detail:
-          "Enforces structured schemas for actionable refactoring output.",
-      },
-    ],
-    results: [
-      "Standardized multi-step code syntax, security, and architecture review.",
-      "Enforced structured review outputs using strict Pydantic schemas.",
-    ],
-    learnings: [
-      "Separating generation from critique in a dual-agent loop catches edge-case logic flaws missed by single-pass reviews.",
-    ],
+    id: "define",
+    step: "01",
+    title: "Define Requirements",
+    description:
+      "Lock down user flows, strict output schemas, latency budgets, and failure boundaries before prompting.",
+    evidence:
+      "Defined strict policy abstention rules in ShopifyGuard-RAG and review schemas in CriticAI.",
+  },
+  {
+    id: "implement",
+    step: "02",
+    title: "AI-Assisted Implementation",
+    description:
+      "Accelerate full-stack scaffolding, UI components, and API integrations using Cursor, GitHub Copilot, Claude, GPT-4 / Codex, and Google Gemini.",
+    evidence:
+      "Built BreatheWise AI (Next.js, TypeScript, Gemini) and FastAPI tool-calling services at Soul AI.",
+  },
+  {
+    id: "review",
+    step: "03",
+    title: "Human Code Review",
+    description:
+      "Audit generated logic for clean architecture boundaries, type safety, security flaws, and schema integrity.",
+    evidence:
+      "Reinforced via CriticAI's AST syntax parsing and dual-agent generator-vs-critic review loop.",
+  },
+  {
+    id: "evaluate",
+    step: "04",
+    title: "Testing & Evaluation",
+    description:
+      "Gate outputs with automated evaluation suites, A/B prompt benchmarks, and strict Pydantic or TypeScript checks.",
+    evidence:
+      "Verified 63/63 passing tests with 100% context recall (88.0% overall score) in ShopifyGuard-RAG.",
+  },
+  {
+    id: "deploy",
+    step: "05",
+    title: "Deployment",
+    description:
+      "Ship cleanly to production via Vercel, FastAPI microservices, Streamlit, and Docker with clear environment boundaries.",
+    evidence:
+      "Deployed BreatheWise AI live on Vercel and production RAG/agent workflows across Soul AI and BCG.",
+  },
+  {
+    id: "iterate",
+    step: "06",
+    title: "Iteration",
+    description:
+      "Measure real latency, accuracy, and leaderboard signals to tighten prompts, payloads, and retrieval chunks.",
+    evidence:
+      "Iterated BreatheWise AI from Rank #183 to #63 out of 54,662 global participants.",
   },
 ];
+
+export const WORKFLOW_DISTINCTION = {
+  heading: "Generating Code vs. Engineering Production Software",
+  promptingSummary:
+    "Single-pass LLM code generation produces plausible snippets quickly, but often introduces silent type drift, loose schemas, ungrounded claims, and brittle edge-case behavior.",
+  engineeringSummary:
+    "AI-first engineering pairs rapid AI-assisted synthesis with deterministic contracts (TypeScript, Pydantic), automated evaluation gates, human architectural review, and measurable production verification.",
+};
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
@@ -257,9 +344,10 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: "AI Prompt & Agent Engineer",
     period: "Jun 2025 – Present",
     highlights: [
-      "Designed multi-step reasoning prompts and agentic workflows across Claude and GPT-4, improving response accuracy and contextual fidelity by 35%.",
-      "Integrated tool-using function calling into FastAPI microservices to query internal databases, parse dynamic schemas, and trigger webhooks.",
-      "Conducted prompt benchmarking and latency optimization with automated A/B testing suites to enforce structured JSON outputs.",
+      "Designed and optimized multi-step reasoning prompts and agentic workflows across Claude and GPT-4, improving response accuracy and contextual fidelity by 35%.",
+      "Architected reusable prompt frameworks, system templates, and evaluation guardrails to standardize autonomous AI agent deployments across domain applications.",
+      "Integrated tool-using function calling into backend FastAPI microservices to query internal databases, parse dynamic schemas, and trigger external webhooks.",
+      "Conducted systematic prompt benchmarking and latency optimization with automated A/B testing suites to reduce hallucinations and enforce structured JSON outputs.",
     ],
   },
   {
@@ -269,7 +357,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: "May 2025 – Jun 2025",
     highlights: [
       "Prototyped task-based AI content generators and automated workflows leveraging ChatGPT and Google Gemini APIs.",
-      "Conducted comparative latency, payload, and cost analyses across LLM architectures for production workloads.",
+      "Conducted comparative latency, payload, and cost analyses across LLM architectures to identify optimal models for production workloads.",
     ],
   },
   {
@@ -280,6 +368,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     highlights: [
       "Built a production-ready financial query assistant using GPT-4 and RAG architecture, cutting client response turnaround time by 60%.",
       "Engineered an autonomous AI email responder handling 500+ daily inquiries with 92% sentiment and intent classification accuracy.",
+      "Developed an end-to-end intelligent document extraction pipeline using NLP and LLMs to parse, validate, and structure complex financial files.",
       "Integrated Pinecone vector databases with hybrid search for low-latency semantic retrieval across enterprise document repositories.",
     ],
   },
@@ -297,55 +386,81 @@ export const EDUCATION: EducationItem = {
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    id: "agents-rag",
-    category: "Agents, RAG & LLM APIs",
+    id: "ai-coding-workflows",
+    category: "AI Coding & Agent Workflows",
+    summary: "Daily AI coding tools and multi-step agent architectures used to ship faster with control.",
     skills: [
-      "Grounded RAG Pipelines",
-      "LangChain",
-      "Chroma / Pinecone",
-      "Google Gemini",
-      "Claude / GPT-4",
-      "Function Calling",
-    ],
-    relatedWork: [
-      { title: "ShopifyGuard-RAG", slug: "shopifyguard-rag" },
-      { title: "BreatheWise AI", slug: "breathewise-ai" },
-      { title: "CriticAI", slug: "critic-ai" },
-    ],
-  },
-  {
-    id: "evals-safety",
-    category: "LLM Evaluation & Alignment",
-    skills: [
-      "Evaluation Guardrails",
-      "Context Recall Evals",
-      "A/B Prompt Benchmarking",
-      "Pydantic Schemas",
+      "Cursor",
+      "GitHub Copilot",
+      "Claude 3.5 Sonnet / Opus",
+      "OpenAI GPT-4 / Codex",
+      "Multi-Agent Workflows",
       "Multi-Step Reasoning",
-      "AST Parsing",
+      "Prompt Libraries & Templates",
     ],
     relatedWork: [
-      { title: "ShopifyGuard-RAG", slug: "shopifyguard-rag" },
       { title: "CriticAI", slug: "critic-ai" },
+      { title: "BreatheWise AI", slug: "breathewise-ai" },
+      { title: "ShopifyGuard-RAG", slug: "shopifyguard-rag" },
     ],
   },
   {
-    id: "fullstack-cloud",
-    category: "Full-Stack & Deployment",
+    id: "fullstack-engineering",
+    category: "Full-Stack Engineering",
+    summary: "Type-safe web interfaces, asynchronous Python APIs, and production-ready backends.",
     skills: [
+      "TypeScript",
+      "Next.js",
+      "Tailwind CSS",
       "Python",
       "FastAPI",
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
+      "RESTful APIs",
+      "AsyncIO",
       "Streamlit",
-      "PostgreSQL / SQL",
-      "Docker / Vercel",
     ],
     relatedWork: [
       { title: "BreatheWise AI", slug: "breathewise-ai" },
       { title: "ShopifyGuard-RAG", slug: "shopifyguard-rag" },
       { title: "CriticAI", slug: "critic-ai" },
+    ],
+  },
+  {
+    id: "llm-orchestration",
+    category: "LLM Integration & Orchestration",
+    summary: "Grounded retrieval pipelines, tool calling, and structured model routing across providers.",
+    skills: [
+      "Google Gemini",
+      "Anthropic API",
+      "Grounded RAG Pipelines",
+      "LangChain",
+      "Function Calling",
+      "Pinecone / Chroma",
+      "Semantic & Hybrid Search",
+    ],
+    relatedWork: [
+      { title: "BreatheWise AI", slug: "breathewise-ai" },
+      { title: "ShopifyGuard-RAG", slug: "shopifyguard-rag" },
+      { title: "CriticAI", slug: "critic-ai" },
+    ],
+  },
+  {
+    id: "testing-evals-deploy",
+    category: "Testing, Evaluation & Deployment",
+    summary: "Automated evaluation suites, schema guardrails, data layers, and cloud deployment.",
+    skills: [
+      "Automated LLM Evals",
+      "Context Recall Evals",
+      "A/B Prompt Benchmarking",
+      "Evaluation Guardrails",
+      "Pydantic Schemas",
+      "AST Parsing",
+      "PostgreSQL / SQL",
+      "Docker / Vercel / Linux",
+    ],
+    relatedWork: [
+      { title: "ShopifyGuard-RAG", slug: "shopifyguard-rag" },
+      { title: "CriticAI", slug: "critic-ai" },
+      { title: "BreatheWise AI", slug: "breathewise-ai" },
     ],
   },
 ];
@@ -358,10 +473,17 @@ export const TERMINAL_FACTS: TerminalFactEntry[] = [
   },
   {
     command: "projects",
-    description: "3 selected case studies with verified metrics",
+    description: "3 featured case studies with verified metrics",
     response: CASE_STUDIES.map(
       (study) =>
         `• ${study.title} (${study.role}) — ${study.measurableResult} [/work/${study.slug}]`
+    ).join("\n"),
+  },
+  {
+    command: "workflow",
+    description: "6-stage AI-first engineering loop",
+    response: WORKFLOW_STAGES.map(
+      (stage) => `${stage.step}. ${stage.title} — ${stage.description}`
     ).join("\n"),
   },
   {

@@ -9,7 +9,7 @@ export function Footer() {
           <div className="font-display text-lg font-semibold text-[var(--text-primary)]">
             {SITE_CONFIG.name}
           </div>
-          <p className="mt-1 font-mono text-xs text-slate-700 dark:text-slate-300">
+          <p className="mt-1 font-mono text-xs text-[var(--text-secondary)]">
             Last updated: December 2026 • © 2026 {SITE_CONFIG.name}
           </p>
         </div>
@@ -22,7 +22,7 @@ export function Footer() {
             <Link
               key={link.href}
               href={link.href}
-              className="transition-colors hover:text-[#2563EB] dark:hover:text-[#3B82F6]"
+              className="rounded transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
               {link.label}
             </Link>
@@ -31,7 +31,7 @@ export function Footer() {
             href={SITE_CONFIG.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-[#2563EB] dark:hover:text-[#3B82F6]"
+            className="rounded transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
             GitHub
           </a>
@@ -39,7 +39,7 @@ export function Footer() {
             href={SITE_CONFIG.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-[#2563EB] dark:hover:text-[#3B82F6]"
+            className="rounded transition-colors hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
             LinkedIn
           </a>

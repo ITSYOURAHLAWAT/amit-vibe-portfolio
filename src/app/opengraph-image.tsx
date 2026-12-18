@@ -15,10 +15,10 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#FAF9F6",
-          color: "#111827",
+          backgroundColor: "#080A0F",
+          color: "#F3F4F6",
           padding: "64px 72px",
-          border: "12px solid #111827",
+          border: "8px solid #1E2536",
         }}
       >
         <div
@@ -27,11 +27,11 @@ export default function OpenGraphImage() {
             alignItems: "center",
             justifyContent: "space-between",
             fontSize: 22,
-            color: "#4B5563",
+            color: "#9CA3AF",
           }}
         >
           <span>{SITE_CONFIG.name.toUpperCase()} {"//"} PORTFOLIO</span>
-          <span style={{ color: "#2563EB", fontWeight: 600 }}>
+          <span style={{ color: "#60A5FA", fontWeight: 600 }}>
             {SITE_CONFIG.location}
           </span>
         </div>
@@ -39,7 +39,7 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div
             style={{
-              fontSize: 72,
+              fontSize: 68,
               fontWeight: 600,
               letterSpacing: "-0.03em",
               lineHeight: 1.05,
@@ -50,7 +50,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: 30,
-              color: "#2563EB",
+              color: "#60A5FA",
               fontWeight: 500,
             }}
           >
@@ -58,9 +58,9 @@ export default function OpenGraphImage() {
           </div>
           <div
             style={{
-              fontSize: 24,
-              color: "#4B5563",
-              maxWidth: 940,
+              fontSize: 23,
+              color: "#D1D5DB",
+              maxWidth: 960,
               lineHeight: 1.4,
             }}
           >
@@ -72,15 +72,15 @@ export default function OpenGraphImage() {
           style={{
             display: "flex",
             gap: 40,
-            borderTop: "2px solid #E5E7EB",
+            borderTop: "2px solid #1E2536",
             paddingTop: 28,
             fontSize: 20,
-            color: "#111827",
+            color: "#E5E7EB",
           }}
         >
           <span>Rank #63 / 54,662 — BreatheWise AI</span>
-          <span>Rank #7 — Google GenAI Exchange 2.0</span>
-          <span>100% Faithfulness — ShopifyGuard-RAG</span>
+          <span>Dual-Agent AST Review — CriticAI</span>
+          <span>100% Context Recall — ShopifyGuard-RAG</span>
         </div>
       </div>
     ),
