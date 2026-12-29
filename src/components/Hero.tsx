@@ -31,10 +31,10 @@ export function Hero({ hasResume = false }: HeroProps) {
             </div>
 
             {/* Positioning Headline */}
-            <h1 className="font-display mt-5 text-balance text-4xl font-medium tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
-              AI-First Developer.{" "}
+            <h1 className="font-display mt-5 text-balance text-4xl font-medium tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
+              AI Engineer &amp;{" "}
               <span className="bg-gradient-to-r from-[#2563EB] to-[#6D28D9] bg-clip-text text-transparent dark:from-[#60A5FA] dark:to-[#A78BFA]">
-                Building products from idea to production.
+                AI-First Software Developer
               </span>
             </h1>
 
@@ -44,7 +44,7 @@ export function Hero({ hasResume = false }: HeroProps) {
             </p>
 
             {/* Clear Verified CTAs */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3">
               <Link
                 href="/#work"
                 className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6] dark:bg-[#3B82F6] dark:hover:bg-[#2563EB]"
@@ -60,6 +60,16 @@ export function Hero({ hasResume = false }: HeroProps) {
                 className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
                 <span>GitHub</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+
+              <a
+                href={SITE_CONFIG.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              >
+                <span>LinkedIn</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
 
@@ -123,8 +133,8 @@ export function Hero({ hasResume = false }: HeroProps) {
           )}
         </div>
 
-        {/* 3 Evidence-Linked Proof Stats */}
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {/* Evidence-Linked Proof Stats */}
+        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PROOF_STATS.map((stat) => {
             const linkProps = stat.isExternal
               ? { target: "_blank", rel: "noopener noreferrer" }
@@ -136,7 +146,7 @@ export function Hero({ hasResume = false }: HeroProps) {
                 className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 transition-colors hover:border-[#3B82F6]/40"
               >
                 <div>
-                  <div className="font-mono text-lg font-semibold tracking-tight text-[var(--text-primary)] sm:text-xl">
+                  <div className="font-mono text-lg font-semibold tracking-tight text-[var(--text-primary)]">
                     {stat.metric}
                   </div>
                   {stat.secondaryMetric && (

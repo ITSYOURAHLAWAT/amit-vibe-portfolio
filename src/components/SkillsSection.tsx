@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { SKILL_GROUPS } from "@/data/portfolio";
 
@@ -15,27 +14,23 @@ export function SkillsSection() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent)]">
-              03 // Capabilities
+              04 // Technical Skills
             </p>
             <h2 className="font-display mt-2 text-balance text-3xl font-medium tracking-tight text-[var(--text-primary)] sm:text-4xl">
               Core Stack Tied to Shipped Work
             </h2>
           </div>
           <p className="max-w-sm text-sm text-[var(--text-secondary)]">
-            Verified tools and engineering capabilities linked directly to
-            shipped products, evaluations, and production workflows.
+            Grouped clearly across agentic AI systems, coding agents, full-stack
+            development, databases, and production engineering.
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
-          {SKILL_GROUPS.map((group, index) => (
-            <motion.div
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {SKILL_GROUPS.map((group) => (
+            <div
               key={group.id}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.28, delay: index * 0.05 }}
-              className="flex h-full flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 sm:p-6 transition-colors hover:border-[#3B82F6]/40"
+              className="flex h-full flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 transition-colors hover:border-[#3B82F6]/40 sm:p-6"
             >
               <div>
                 <h3 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
@@ -74,7 +69,7 @@ export function SkillsSection() {
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

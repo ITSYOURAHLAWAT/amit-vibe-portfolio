@@ -23,6 +23,7 @@ const PRESET_COMMANDS = [
   "help",
   "whoami",
   "projects",
+  "ai-engineering",
   "workflow",
   "experience",
   "skills",
@@ -137,7 +138,7 @@ export function DigitalTwinTerminal() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent)]">
-              05 // Digital Twin
+              06 // Digital Twin
             </p>
             <h2 className="font-display mt-2 text-balance text-3xl font-medium tracking-tight text-[var(--text-primary)] sm:text-4xl">
               Interactive Digital Twin CLI

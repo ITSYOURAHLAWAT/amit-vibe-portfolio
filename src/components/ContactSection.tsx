@@ -26,14 +26,15 @@ export function ContactSection({ hasResume = false }: ContactSectionProps) {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 sm:p-10">
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent)]">
-            06 // Contact
+            07 // Contact
           </p>
           <h2 className="font-display mt-2 text-balance text-3xl font-medium tracking-tight text-[var(--text-primary)] sm:text-4xl">
             Let&apos;s Build Something Production-Ready
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-            Open to AI-First Developer, GenAI Engineer, and Full-Stack AI
-            roles. Reach out directly via email or inspect my code and resume.
+            Open to AI Engineer, AI Agent Engineer, and AI-First Software
+            Developer roles. Reach out directly via email or inspect my code and
+            resume.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">

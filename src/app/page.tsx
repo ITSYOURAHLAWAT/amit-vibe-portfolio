@@ -1,3 +1,4 @@
+import { AiEngineeringSection } from "@/components/AiEngineeringSection";
 import { ContactSection } from "@/components/ContactSection";
 import { DigitalTwinTerminal } from "@/components/DigitalTwinTerminal";
 import { ExperienceSection } from "@/components/ExperienceSection";
@@ -18,6 +19,7 @@ export default function Home() {
       <main id="main-content" className="flex-1">
         <Hero hasResume={hasResume} />
         <SelectedWork />
+        <AiEngineeringSection />
         <WorkflowSection />
         <SkillsSection />
         <ExperienceSection />

@@ -9,9 +9,18 @@ export interface ProofStat {
   isExternal?: boolean;
 }
 
+export interface CaseStudyDeepDive {
+  problemSolved: string;
+  reviewAndDebate: string;
+  disagreementAndJudging: string;
+  platformCapabilities: string;
+  architectureAndTech: string;
+}
+
 export interface CaseStudy {
-  slug: "breathewise-ai" | "critic-ai" | "shopifyguard-rag";
+  slug: "critic-ai" | "breathewise-ai" | "shopifyguard-rag";
   title: string;
+  shortTitle?: string;
   role: string;
   period: string;
   measurableResult: string;
@@ -24,14 +33,50 @@ export interface CaseStudy {
   repoUrl: string;
   repoLabel?: string;
   liveUrl?: string;
+  demoUrl?: string;
+  demoLabel?: string;
   problem: string;
   approach: string;
   architectureSteps: {
     step: string;
     detail: string;
   }[];
+  deepDive?: CaseStudyDeepDive;
   results: string[];
   learnings: string[];
+}
+
+export interface AiEngineeringStage {
+  step: string;
+  title: string;
+  detail: string;
+}
+
+export interface AiAssistedEngineeringCaseStudy {
+  title: string;
+  subtitle: string;
+  projectName: string;
+  externalAgents: string[];
+  distinction: {
+    productRole: string;
+    externalAgentRole: string;
+    ownershipNote: string;
+  };
+  myResponsibilities: string[];
+  agentContributions: string[];
+  performanceMetric: {
+    label: string;
+    before: string;
+    after: string;
+    note: string;
+  };
+  debuggingExample: {
+    title: string;
+    symptom: string;
+    rootCause: string;
+    resolution: string;
+  };
+  stages: AiEngineeringStage[];
 }
 
 export interface WorkflowStage {
@@ -76,12 +121,12 @@ export interface TerminalFactEntry {
 
 export const SITE_CONFIG = {
   name: "Amit Ahlawat",
-  role: "AI-First Developer & Full-Stack Builder",
-  headline: "AI-First Developer. Building products from idea to production.",
+  role: "AI Engineer & AI-First Software Developer",
+  headline: "AI Engineer & AI-First Software Developer",
   location: "Delhi-NCR / Gurugram, India",
-  availability: "Open to AI-First Developer & Full-Stack AI Roles",
+  availability: "Open to AI Engineer, AI Agent Engineer & AI Developer Roles",
   valueProposition:
-    "I combine AI-assisted development, full-stack engineering and evaluation-driven workflows to turn ideas into reliable, deployable applications.",
+    "Building, reviewing, and shipping production-ready applications using AI coding agents, modern full-stack technologies, and agentic AI systems.",
   siteUrl: "https://amit-vibe-portfolio.vercel.app",
   email: "ahlawatamit969@gmail.com",
   portraitUrl: "/images/amit-portrait.jpg" as string | null,
@@ -92,6 +137,7 @@ export const SITE_CONFIG = {
 
 export const NAV_LINKS = [
   { label: "Work", href: "/#work" },
+  { label: "AI Case Study", href: "/#ai-assisted-engineering" },
   { label: "Workflow", href: "/#workflow" },
   { label: "Skills", href: "/#skills" },
   { label: "Experience", href: "/#experience" },
@@ -100,6 +146,16 @@ export const NAV_LINKS = [
 ];
 
 export const PROOF_STATS: ProofStat[] = [
+  {
+    id: "criticai-bundle",
+    metric: "~1.18 MB → 474 KB",
+    secondaryMetric: "3 AI Reviewers + Final Judge",
+    label: "CriticAI Multi-Agent Platform",
+    measurementNote:
+      "Initial JavaScript bundle reduced from ~1.18 MB to 474 KB during the AI-assisted upgrade; includes a live no-API-key Debate demo.",
+    evidenceLabel: "Open CriticAI case study",
+    evidenceHref: "/work/critic-ai",
+  },
   {
     id: "breathewise-rank",
     metric: "Rank #63 / 54,662",
@@ -129,8 +185,74 @@ export const PROOF_STATS: ProofStat[] = [
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
+    slug: "critic-ai",
+    title: "CriticAI – Multi-Agent LLM Evaluation & Red-Teaming Platform",
+    shortTitle: "CriticAI",
+    role: "Creator & AI Engineer",
+    period: "Primary Featured Project · Live",
+    measurableResult:
+      "3 AI Reviewers + Conditional Debate + Final Judge · JS bundle ~1.18 MB → 474 KB",
+    measurementNote:
+      "Three AI reviewers independently evaluate and score a submission, measure disagreement, re-debate when needed, and feed a final judge scorecard; initial JS bundle reduced from ~1.18 MB to 474 KB.",
+    summary:
+      "CriticAI is a multi-agent LLM evaluation and red-teaming platform. Three AI reviewers independently evaluate and score a submission. Their disagreement is measured, and they debate again when needed. A final judge produces a consolidated scorecard. The platform also includes RAG evaluation, prompt optimization, and red-teaming.",
+    contribution:
+      "Architected the multi-agent evaluation system (React, FastAPI, LangGraph, Gemini, Groq) and directed Codex & Antigravity coding agents through phased upgrades—planning requirements, reviewing generated UI/code, debugging layout regressions locally, and approving changes before GitHub push.",
+    stack: ["React", "FastAPI", "LangGraph", "Gemini", "Groq"],
+    screenshotPath: null,
+    screenshotAlt:
+      "CriticAI Multi-Agent LLM Evaluation and Red-Teaming Platform",
+    repoUrl: "https://github.com/ITSYOURAHLAWAT/CriticAI",
+    repoLabel: "GitHub",
+    liveUrl: "https://critic-ai-application.vercel.app/",
+    demoUrl: "https://critic-ai-application.vercel.app/demo/debate",
+    demoLabel: "Try Demo (No API Key)",
+    problem:
+      "Single-pass LLM evaluations often hide disagreement across criteria and miss subtle logic, grounding, or safety gaps—making it hard to trust automated scores without structured multi-reviewer deliberation, RAG checks, prompt optimization, and red-teaming.",
+    approach:
+      "Built a LangGraph-orchestrated multi-agent evaluation workflow backed by FastAPI, React, Gemini, and Groq where three AI reviewers evaluate and score independently, disagreement triggers targeted re-debate when needed, and a final judge synthesizes a consolidated scorecard alongside RAG evaluation, prompt optimization, and red-teaming.",
+    architectureSteps: [
+      {
+        step: "01. Independent AI Reviewers",
+        detail:
+          "Three AI reviewers independently evaluate and score a submission before seeing each other's conclusions.",
+      },
+      {
+        step: "02. Disagreement & Debate",
+        detail:
+          "Disagreement across reviewer scores is measured; when variance warrants it, reviewers debate again.",
+      },
+      {
+        step: "03. Final Judge & Eval Suite",
+        detail:
+          "A final judge produces a consolidated scorecard alongside RAG evaluation, prompt optimization, and red-teaming.",
+      },
+    ],
+    deepDive: {
+      problemSolved:
+        "Relying on a single LLM prompt to evaluate complex responses produces brittle scores and masks ambiguity. Teams need a transparent workflow that surfaces reviewer disagreement, tests retrieval grounding, hardens prompts, and probes failure modes before shipping.",
+      reviewAndDebate:
+        "Three AI reviewers independently inspect and score the submitted content first so initial judgments are unanchored. When reviewer scores diverge beyond acceptable agreement, the workflow routes them into another debate round to examine conflicting reasoning.",
+      disagreementAndJudging:
+        "After independent scoring and any disagreement-triggered debate rounds, CriticAI measures reviewer alignment and passes the structured critiques to a final judge agent, which synthesizes a consolidated scorecard with rationale.",
+      platformCapabilities:
+        "Beyond the multi-agent debate workflow, CriticAI includes dedicated modules for RAG evaluation, prompt optimization, and adversarial red-teaming—accessible both in the full app and via the no-API-key Debate demo.",
+      architectureAndTech:
+        "Frontend built in React (upgraded with top-nav native scrolling, 3D debate visualization, and initial JS bundle reduced from ~1.18 MB to 474 KB) connected to a FastAPI backend orchestrating LangGraph multi-agent workflows across Gemini and Groq models.",
+    },
+    results: [
+      "Shipped live production web app at critic-ai-application.vercel.app with a zero-API-key Debate demo (/demo/debate).",
+      "Reduced initial JavaScript bundle from approximately 1.18 MB to 474 KB while securing admin endpoints and adding 3D debate visualization.",
+    ],
+    learnings: [
+      "Separating independent evaluation from disagreement-triggered debate prevents premature consensus.",
+      "AI-assisted upgrades require hands-on local testing—such as catching leftover body overflow: hidden CSS that broke scrolling after replacing the sidebar with a top navbar.",
+    ],
+  },
+  {
     slug: "breathewise-ai",
     title: "BreatheWise AI",
+    shortTitle: "BreatheWise AI",
     role: "Sole AI & Full-Stack Engineer",
     period: "Competition Build · Live",
     measurableResult: "Rank #63 / 54,662 global participants",
@@ -144,7 +266,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     screenshotPath: null,
     screenshotAlt: "BreatheWise AI web application interface",
     repoUrl: "https://github.com/ITSYOURAHLAWAT/BreatheWise-AI",
-    repoLabel: "GitHub Repo",
+    repoLabel: "GitHub",
     liveUrl: "https://breathewise-ai-five.vercel.app",
     problem:
       "Users checking air-quality indices often receive raw pollutant numbers without actionable, personalized respiratory guidance delivered fast enough for daily mobile use.",
@@ -174,59 +296,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
-    slug: "critic-ai",
-    title: "CriticAI",
-    role: "Creator & AI Engineer",
-    period: "Multi-Agent Review",
-    measurableResult: "Dual-agent consensus loop + Pydantic schemas",
-    measurementNote:
-      "Analyzes code syntax, logic flaws, and security vulnerabilities using AST parsing and dual-agent (generator vs. critic) consensus.",
-    summary:
-      "Multi-agent code and content review system using AST parsing, dual-agent consensus loops, and strict Pydantic validation.",
-    contribution:
-      "Architected and built the multi-step reasoning agent: implemented Python AST syntax parsing, the generator-vs-critic consensus loop, and strict Pydantic schemas for structured refactoring output.",
-    stack: [
-      "Python",
-      "Claude / GPT-4",
-      "Multi-Agent Architecture",
-      "AST Parsing",
-      "Pydantic",
-    ],
-    screenshotPath: null,
-    screenshotAlt: "CriticAI multi-agent code and content review interface",
-    repoUrl: "https://github.com/ITSYOURAHLAWAT/CriticAI",
-    repoLabel: "GitHub Repo",
-    problem:
-      "Ad-hoc manual review of code and LLM outputs misses subtle syntax issues, logic flaws, security vulnerabilities, and clean-architecture violations.",
-    approach:
-      "Architected an automated multi-step reasoning review agent combining AST parsing with a dual-agent consensus loop (generator vs. critic) validated by strict Pydantic schemas.",
-    architectureSteps: [
-      {
-        step: "01. AST & Context Parsing",
-        detail: "Parses source code syntax and structural context.",
-      },
-      {
-        step: "02. Dual-Agent Consensus",
-        detail:
-          "Generator and critic agents cross-check logic and security flaws.",
-      },
-      {
-        step: "03. Pydantic Validation",
-        detail:
-          "Enforces structured schemas for actionable refactoring output.",
-      },
-    ],
-    results: [
-      "Standardized multi-step code syntax, security, and architecture review.",
-      "Enforced structured review outputs using strict Pydantic schemas.",
-    ],
-    learnings: [
-      "Separating generation from critique in a dual-agent loop catches edge-case logic flaws missed by single-pass reviews.",
-    ],
-  },
-  {
     slug: "shopifyguard-rag",
     title: "ShopifyGuard-RAG",
+    shortTitle: "ShopifyGuard-RAG",
     role: "AI & Evaluation Engineer",
     period: "RAG Microservice",
     measurableResult: "100% context recall · 63/63 tests passing",
@@ -248,7 +320,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     architectureSteps: [
       {
         step: "01. Policy Ingestion",
-        detail: "Chunks store return, shipping, and refund documents with metadata.",
+        detail:
+          "Chunks store return, shipping, and refund documents with metadata.",
       },
       {
         step: "02. Grounded Retrieval",
@@ -272,69 +345,157 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
 ];
 
+export const AI_ENGINEERING_CASE_STUDY: AiAssistedEngineeringCaseStudy = {
+  title: "Upgrading CriticAI with Codex & Antigravity",
+  subtitle:
+    "How I directed external AI coding agents to ship security, 3D visualization, bundle optimization, and layout bug fixes—while keeping full engineering ownership.",
+  projectName: "CriticAI – Multi-Agent LLM Evaluation & Red-Teaming Platform",
+  externalAgents: ["Codex", "Antigravity"],
+  distinction: {
+    productRole:
+      "The three AI reviewers inside CriticAI are part of the product itself—evaluating submissions, measuring disagreement, and debating before a final judge scores the output.",
+    externalAgentRole:
+      "Codex and Antigravity were external AI coding agents used during development to implement upgrades, optimize the bundle, and help trace layout bugs.",
+    ownershipNote:
+      "I did not manually write every line of code, nor did I hand off control blindly: I set the architecture and phases, broke work into scoped agent tasks, reviewed every diff, tested locally, and approved changes before pushing to GitHub.",
+  },
+  myResponsibilities: [
+    "Defined the project direction and implementation phases.",
+    "Broke requirements into scoped tasks for the coding agents.",
+    "Tested every change locally on localhost.",
+    "Reviewed the generated UI and code implementation.",
+    "Approved changes before pushing them to GitHub.",
+  ],
+  agentContributions: [
+    "Secured admin endpoints.",
+    "Implemented a 3D debate visualization.",
+    "Improved the UI and navigation structure.",
+    "Optimized initial loading performance.",
+  ],
+  performanceMetric: {
+    label: "Initial JavaScript Bundle Optimization",
+    before: "~1.18 MB",
+    after: "474 KB",
+    note: "Measured before and after loading performance optimization during the CriticAI upgrade.",
+  },
+  debuggingExample: {
+    title: "Fixing Broken Page Scrolling After Top-Navbar Migration",
+    symptom:
+      "After replacing the old sidebar layout with a top navigation bar, pages stopped scrolling and the lower content of the Debate page became inaccessible.",
+    rootCause:
+      "Leftover CSS from the previous sidebar layout had left overflow: hidden applied to the body element.",
+    resolution:
+      "Directed the coding agent to trace the layout styles, switched the container back to native page scrolling, and verified locally that full-page scrolling worked and sticky sections continued behaving properly.",
+  },
+  stages: [
+    {
+      step: "01",
+      title: "Requirement and task planning",
+      detail:
+        "Defined upgrade phases, security boundaries, bundle optimization targets, and scoped prompts for Codex and Antigravity.",
+    },
+    {
+      step: "02",
+      title: "AI agent implementation",
+      detail:
+        "Assigned focused tasks to Codex and Antigravity: securing admin endpoints, building the 3D debate visualization, refining UI, and splitting bundle load.",
+    },
+    {
+      step: "03",
+      title: "Human review, debugging, and testing",
+      detail:
+        "Inspected generated UI and diffs on localhost, caught the post-sidebar body overflow: hidden scroll lock on the Debate page, and verified native scroll + sticky behavior.",
+    },
+    {
+      step: "04",
+      title: "Final verification and deployment",
+      detail:
+        "Validated end-to-end flows locally, confirmed bundle size drop (~1.18 MB to 474 KB), approved commits for GitHub, and verified live deployment.",
+    },
+  ],
+};
+
 export const WORKFLOW_STAGES: WorkflowStage[] = [
   {
-    id: "define",
+    id: "understand",
     step: "01",
-    title: "Define Requirements",
+    title: "Understand requirements",
     description:
-      "Lock down user flows, strict output schemas, latency budgets, and failure boundaries before prompting.",
+      "Clarify user needs, edge cases, security boundaries, and acceptance criteria before opening a coding agent.",
     evidence:
-      "Defined strict policy abstention rules in ShopifyGuard-RAG and review schemas in CriticAI.",
+      "Scoped CriticAI upgrade phases, admin security, and ShopifyGuard-RAG abstention rules upfront.",
   },
   {
-    id: "implement",
+    id: "plan",
     step: "02",
-    title: "AI-Assisted Implementation",
+    title: "Plan architecture",
     description:
-      "Accelerate full-stack scaffolding, UI components, and API integrations using Cursor, GitHub Copilot, Claude, GPT-4 / Codex, and Google Gemini.",
+      "Decide system boundaries, state/data flow, API contracts, and UI structure so AI output stays coherent.",
     evidence:
-      "Built BreatheWise AI (Next.js, TypeScript, Gemini) and FastAPI tool-calling services at Soul AI.",
+      "Structured CriticAI's React + FastAPI + LangGraph multi-agent review pipeline before implementation.",
+  },
+  {
+    id: "assign",
+    step: "03",
+    title: "Assign tasks to AI coding agents",
+    description:
+      "Break features into discrete, verifiable tasks for Codex, Antigravity, Cursor, or GitHub Copilot.",
+    evidence:
+      "Delegated CriticAI endpoint hardening, 3D debate visualization, and bundle splitting as scoped tasks.",
   },
   {
     id: "review",
-    step: "03",
-    title: "Human Code Review",
+    step: "04",
+    title: "Review generated code",
     description:
-      "Audit generated logic for clean architecture boundaries, type safety, security flaws, and schema integrity.",
+      "Inspect every diff for layout regressions, security assumptions, type safety, and clean architecture.",
     evidence:
-      "Reinforced via CriticAI's AST syntax parsing and dual-agent generator-vs-critic review loop.",
+      "Reviewed every generated CriticAI UI and backend change before approving commits to GitHub.",
   },
   {
-    id: "evaluate",
-    step: "04",
-    title: "Testing & Evaluation",
+    id: "test",
+    step: "05",
+    title: "Test locally",
     description:
-      "Gate outputs with automated evaluation suites, A/B prompt benchmarks, and strict Pydantic or TypeScript checks.",
+      "Run the app on localhost across desktop and mobile viewports and execute automated evals or test suites.",
     evidence:
-      "Verified 63/63 passing tests with 100% context recall (88.0% overall score) in ShopifyGuard-RAG.",
+      "Tested CriticAI flows on localhost and ran 63 automated evaluation tests in ShopifyGuard-RAG.",
+  },
+  {
+    id: "debug",
+    step: "06",
+    title: "Debug issues",
+    description:
+      "Trace root causes systematically when agent-generated changes introduce subtle CSS, state, or API regressions.",
+    evidence:
+      "Traced broken Debate page scrolling to leftover body overflow: hidden after migrating to a top navbar.",
   },
   {
     id: "deploy",
-    step: "05",
-    title: "Deployment",
+    step: "07",
+    title: "Deploy",
     description:
-      "Ship cleanly to production via Vercel, FastAPI microservices, Streamlit, and Docker with clear environment boundaries.",
+      "Push approved changes cleanly through Git workflows to Vercel or backend runtime environments.",
     evidence:
-      "Deployed BreatheWise AI live on Vercel and production RAG/agent workflows across Soul AI and BCG.",
+      "Shipped CriticAI and BreatheWise AI to live Vercel deployments with public repository history.",
   },
   {
-    id: "iterate",
-    step: "06",
-    title: "Iteration",
+    id: "verify",
+    step: "08",
+    title: "Verify",
     description:
-      "Measure real latency, accuracy, and leaderboard signals to tighten prompts, payloads, and retrieval chunks.",
+      "Confirm live routes, bundle footprint, interactive flows, and error-free rendering after deployment.",
     evidence:
-      "Iterated BreatheWise AI from Rank #183 to #63 out of 54,662 global participants.",
+      "Verified CriticAI live app, /demo/debate route, and initial JS bundle reduction (~1.18 MB → 474 KB).",
   },
 ];
 
 export const WORKFLOW_DISTINCTION = {
-  heading: "Generating Code vs. Engineering Production Software",
+  heading: "Responsible AI-Assisted Engineering vs. Unverified Code Generation",
   promptingSummary:
-    "Single-pass LLM code generation produces plausible snippets quickly, but often introduces silent type drift, loose schemas, ungrounded claims, and brittle edge-case behavior.",
+    "Casual 'vibe coding' accepts unreviewed LLM output quickly, leaving hidden CSS scroll locks, oversized bundles, unguarded endpoints, and brittle assumptions.",
   engineeringSummary:
-    "AI-first engineering pairs rapid AI-assisted synthesis with deterministic contracts (TypeScript, Pydantic), automated evaluation gates, human architectural review, and measurable production verification.",
+    "Responsible AI-assisted development pairs fast coding agents (Codex, Antigravity, Cursor, GitHub Copilot) with human architecture planning, line-by-line review, localhost testing, root-cause debugging, and live verification.",
 };
 
 export const EXPERIENCE: ExperienceItem[] = [
@@ -386,80 +547,93 @@ export const EDUCATION: EducationItem = {
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    id: "ai-coding-workflows",
-    category: "AI Coding & Agent Workflows",
-    summary: "Daily AI coding tools and multi-step agent architectures used to ship faster with control.",
+    id: "ai-agentic-systems",
+    category: "AI & Agentic Systems",
+    summary:
+      "Multi-agent orchestration, evaluation harnesses, retrieval pipelines, and tool-using workflows.",
     skills: [
+      "AI Agents",
+      "Multi-Agent Systems",
+      "LangGraph",
+      "LangChain",
+      "LLM Evaluation",
+      "RAG",
+      "Prompt Engineering",
+      "Tool Calling",
+    ],
+    relatedWork: [
+      { title: "CriticAI", slug: "critic-ai" },
+      { title: "ShopifyGuard-RAG", slug: "shopifyguard-rag" },
+      { title: "BreatheWise AI", slug: "breathewise-ai" },
+    ],
+  },
+  {
+    id: "ai-coding-tools",
+    category: "AI Coding Tools",
+    summary:
+      "External coding agents and IDE assistants used with structured task planning and human review.",
+    skills: [
+      "Codex",
+      "Antigravity",
+      "Claude Code",
       "Cursor",
       "GitHub Copilot",
-      "Claude 3.5 Sonnet / Opus",
-      "OpenAI GPT-4 / Codex",
-      "Multi-Agent Workflows",
-      "Multi-Step Reasoning",
-      "Prompt Libraries & Templates",
     ],
     relatedWork: [
       { title: "CriticAI", slug: "critic-ai" },
       { title: "BreatheWise AI", slug: "breathewise-ai" },
-      { title: "ShopifyGuard-RAG", slug: "shopifyguard-rag" },
     ],
   },
   {
-    id: "fullstack-engineering",
-    category: "Full-Stack Engineering",
-    summary: "Type-safe web interfaces, asynchronous Python APIs, and production-ready backends.",
-    skills: [
-      "TypeScript",
-      "Next.js",
-      "Tailwind CSS",
-      "Python",
-      "FastAPI",
-      "RESTful APIs",
-      "AsyncIO",
-      "Streamlit",
-    ],
+    id: "frontend",
+    category: "Frontend",
+    summary:
+      "Responsive, accessible web interfaces with strict typing and bundle-conscious loading.",
+    skills: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"],
     relatedWork: [
-      { title: "BreatheWise AI", slug: "breathewise-ai" },
-      { title: "ShopifyGuard-RAG", slug: "shopifyguard-rag" },
       { title: "CriticAI", slug: "critic-ai" },
+      { title: "BreatheWise AI", slug: "breathewise-ai" },
     ],
   },
   {
-    id: "llm-orchestration",
-    category: "LLM Integration & Orchestration",
-    summary: "Grounded retrieval pipelines, tool calling, and structured model routing across providers.",
-    skills: [
-      "Google Gemini",
-      "Anthropic API",
-      "Grounded RAG Pipelines",
-      "LangChain",
-      "Function Calling",
-      "Pinecone / Chroma",
-      "Semantic & Hybrid Search",
-    ],
+    id: "backend",
+    category: "Backend",
+    summary:
+      "API services, schema validation, and model orchestration endpoints.",
+    skills: ["Python", "FastAPI", "REST APIs"],
     relatedWork: [
-      { title: "BreatheWise AI", slug: "breathewise-ai" },
+      { title: "CriticAI", slug: "critic-ai" },
+      { title: "ShopifyGuard-RAG", slug: "shopifyguard-rag" },
+    ],
+  },
+  {
+    id: "databases",
+    category: "Databases",
+    summary:
+      "Relational data persistence and vector stores for grounded semantic retrieval.",
+    skills: ["PostgreSQL", "SQL", "ChromaDB", "Pinecone"],
+    relatedWork: [
       { title: "ShopifyGuard-RAG", slug: "shopifyguard-rag" },
       { title: "CriticAI", slug: "critic-ai" },
     ],
   },
   {
-    id: "testing-evals-deploy",
-    category: "Testing, Evaluation & Deployment",
-    summary: "Automated evaluation suites, schema guardrails, data layers, and cloud deployment.",
+    id: "engineering",
+    category: "Engineering",
+    summary:
+      "Source control, containerization, automated testing, debugging, and API delivery.",
     skills: [
-      "Automated LLM Evals",
-      "Context Recall Evals",
-      "A/B Prompt Benchmarking",
-      "Evaluation Guardrails",
-      "Pydantic Schemas",
-      "AST Parsing",
-      "PostgreSQL / SQL",
-      "Docker / Vercel / Linux",
+      "Git",
+      "GitHub",
+      "Docker",
+      "CI/CD",
+      "Testing",
+      "Debugging",
+      "API Integration",
     ],
     relatedWork: [
-      { title: "ShopifyGuard-RAG", slug: "shopifyguard-rag" },
       { title: "CriticAI", slug: "critic-ai" },
+      { title: "ShopifyGuard-RAG", slug: "shopifyguard-rag" },
       { title: "BreatheWise AI", slug: "breathewise-ai" },
     ],
   },
@@ -473,15 +647,25 @@ export const TERMINAL_FACTS: TerminalFactEntry[] = [
   },
   {
     command: "projects",
-    description: "3 featured case studies with verified metrics",
+    description: "3 featured case studies ordered by priority",
     response: CASE_STUDIES.map(
       (study) =>
-        `• ${study.title} (${study.role}) — ${study.measurableResult} [/work/${study.slug}]`
+        `• ${study.shortTitle ?? study.title} (${study.role}) — ${study.measurableResult} [/work/${study.slug}]`
     ).join("\n"),
   },
   {
+    command: "ai-engineering",
+    description: "Codex & Antigravity upgrade case study on CriticAI",
+    response: [
+      `${AI_ENGINEERING_CASE_STUDY.title}`,
+      `• Bundle Optimization: ${AI_ENGINEERING_CASE_STUDY.performanceMetric.before} -> ${AI_ENGINEERING_CASE_STUDY.performanceMetric.after}`,
+      `• Debugging Fix: ${AI_ENGINEERING_CASE_STUDY.debuggingExample.title} (${AI_ENGINEERING_CASE_STUDY.debuggingExample.rootCause})`,
+      `• Ownership: Planned phases, broke down tasks for Codex & Antigravity, tested on localhost, reviewed code, and approved before GitHub push.`,
+    ].join("\n"),
+  },
+  {
     command: "workflow",
-    description: "6-stage AI-first engineering loop",
+    description: "8-stage responsible AI-assisted engineering workflow",
     response: WORKFLOW_STAGES.map(
       (stage) => `${stage.step}. ${stage.title} — ${stage.description}`
     ).join("\n"),
@@ -498,7 +682,7 @@ export const TERMINAL_FACTS: TerminalFactEntry[] = [
   },
   {
     command: "skills",
-    description: "Grouped capabilities tied to shipped work",
+    description: "6 capability groups tied to shipped projects",
     response: SKILL_GROUPS.map(
       (group) => `• ${group.category}: ${group.skills.join(", ")}`
     ).join("\n"),

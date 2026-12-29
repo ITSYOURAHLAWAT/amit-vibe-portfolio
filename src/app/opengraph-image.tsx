@@ -71,16 +71,16 @@ export default function OpenGraphImage() {
         <div
           style={{
             display: "flex",
-            gap: 40,
+            gap: 36,
             borderTop: "2px solid #1E2536",
             paddingTop: 28,
-            fontSize: 20,
+            fontSize: 19,
             color: "#E5E7EB",
           }}
         >
-          <span>Rank #63 / 54,662 — BreatheWise AI</span>
-          <span>Dual-Agent AST Review — CriticAI</span>
-          <span>100% Context Recall — ShopifyGuard-RAG</span>
+          <span>CriticAI — Multi-Agent Eval &amp; Debate</span>
+          <span>BreatheWise AI — Rank #63 / 54,662</span>
+          <span>ShopifyGuard-RAG — 100% Context Recall</span>
         </div>
       </div>
     ),
